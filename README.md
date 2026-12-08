@@ -2,10 +2,7 @@
 
 **Automated Excel/VBA GIS ETL, topology validation, and route-sheet standardization for 45+ municipal winter operations routes.**
 
-[https://img.shields.io/badge/Microsoft%20Excel-VBA%20%26%20Formulas-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white]
-[https://img.shields.io/badge/GIS%20Data-Automated%20ETL-1f6feb?style=for-the-badge]
-[https://img.shields.io/badge/Validation-Node--Degree%20Endpoints-8957e5?style=for-the-badge]
-[https://img.shields.io/badge/Speed-1--2%20hrs%20%E2%86%92%20%3C5%20min-059669?style=for-the-badge]
+`Microsoft Excel & VBA` · `GIS Automated ETL` · `Node-Degree Endpoint QA` · `1–2 hrs → <5 min per route`
 
 ---
 
@@ -37,7 +34,7 @@
 
 | Raw Municipal GIS Export (`Raw_GIS_Paste`) | Print-Ready Operator Route Sheet (`Route` → PDF) |
 | :---: | :---: |
-| [assets/01-raw-gis-input.png] | [assets/04-final-route-sheet.png] |
+| <img src="assets/01-raw-gis-input.png" alt="Raw GIS Input" width="100%"> | <img src="assets/04-final-route-sheet.png" alt="Final Route Sheet" width="100%"> |
 | *Unformatted attribute table (up to 10,000 rows, 30+ columns, split road segments, nulls).* | *Standardized operator checklist with verified `FROM`/`TO` limits and exact centreline/lane-km totals.* |
 
 ---
@@ -60,12 +57,12 @@
 ### 1. Control Panel & Live Quality Gate (`Start_Here` & `Checks`)
 Typing a route name (e.g., `Red 7`) into `Start_Here!B5` dynamically extracts all matching GIS segments, verifies all 9 required GIS headers (`PASS`/`STOP`), and surfaces live counts for selected segments, unique roads, calculation warnings, and unresolved endpoint conflicts.
 
-[assets/02-dashboard-checks.png]
+<img src="assets/02-dashboard-checks.png" alt="Dashboard and Checks" width="100%">
 
 ### 2. Node-Degree Endpoint Detection (`Review`, `Endpoint_Overrides`, `Combination_Overide`)
 Real-world municipal road networks contain topology anomalies—ramps, loops, branches, and split road names. The engine counts degree-1 endpoints per street and flags any road where `endpoint_count <> 2` (`SEE REVIEW`) on the `Review` tab. Operators resolve genuine exceptions via structured override tables backed by an automated mileage reconciliation check (`Original KM == Combined KM`).
 
-[assets/03-endpoint-review.png]
+<img src="assets/03-endpoint-review.png" alt="Endpoint Review" width="100%">
 
 ---
 
@@ -78,8 +75,8 @@ Real-world municipal road networks contain topology anomalies—ramps, loops, br
 - **VBA / Macro Automation:** Standardizes formatting, filtering, and print-ready layout across 45+ routes.
 
 ### Repository Downloads
-- [Download Excel Validation Workbook (`workbook/winter-route-gis-validator.xlsx`)](workbook/winter-route-gis-validator.xlsx)
-- [Download Sample Route Sheet PDF (`samples/sample-route-green-2.pdf`)](samples/sample-route-green-2.pdf)
+- <a href="workbook/winter-route-gis-validator.xlsx">Download Excel Validation Workbook (`workbook/winter-route-gis-validator.xlsx`)</a>
+- <a href="samples/sample-route-green-2.pdf">Download Sample Route Sheet PDF (`samples/sample-route-green-2.pdf`)</a>
 
 ---
 
