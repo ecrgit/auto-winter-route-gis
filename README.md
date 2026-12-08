@@ -1,15 +1,11 @@
-<div align="center">
-
 # Winter Route GIS Validator & Sheet Generator
 
 **Automated Excel/VBA GIS ETL, topology validation, and route-sheet standardization for 45+ municipal winter operations routes.**
 
-![Microsoft Excel](https://img.shields.io/badge/Microsoft%20Excel-VBA%20%26%20Formulas-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
-![GIS ETL](https://img.shields.io/badge/GIS%20Data-Automated%20ETL-1f6feb?style=for-the-badge)
-![Topology QA](https://img.shields.io/badge/Validation-Node--Degree%20Endpoints-8957e5?style=for-the-badge)
-![Time Saved](https://img.shields.io/badge/Speed-1--2%20hrs%20%E2%86%92%20%3C5%20min-059669?style=for-the-badge)
 
-</div>
+
+
+
 
 ---
 
@@ -27,43 +23,35 @@
 
 ## 50-Second Walkthrough
 
+&lt;video controls playsinline width=&quot;100%&quot;&gt;
+  &lt;source src=&quot;assets/demo-walkthrough.mp4&quot; type=&quot;video/mp4&quot;&gt;
+  &lt;source src=&quot;https://github.com/user-attachments/assets/5bf34ae9-48f0-421b-abfb-411c23a1e83e&quot; type=&quot;video/mp4&quot;&gt;
+  Your browser does not support embedded video. &lt;a href=&quot;assets/demo-walkthrough.mp4&quot;&gt;Download the walkthrough MP4&lt;/a&gt;.
+&lt;/video&gt;
 
-https://github.com/user-attachments/assets/5bf34ae9-48f0-421b-abfb-411c23a1e83e
-
-> Raw GIS paste -> Dynamic header normalization -> Automated schema & node-degree endpoint validation -> Exception overrides -> Standardized print-ready operator route sheet.
+> Raw GIS paste → Dynamic header normalization → Automated schema & node-degree endpoint validation → Exception overrides → Standardized print-ready operator route sheet.
 
 ---
 
 ## Before & After
 
-| Raw Municipal GIS Export (`Raw_GIS_Paste`) | Print-Ready Operator Route Sheet (`Route` -> PDF) |
+| Raw Municipal GIS Export (`Raw_GIS_Paste`) | Print-Ready Operator Route Sheet (`Route` → PDF) |
 | :---: | :---: |
-| ![Raw GIS Input](assets/01-raw-gis-input.png) | ![Final Route Sheet](assets/04-final-route-sheet.png) |
+|  |  |
 | *Unformatted attribute table (up to 10,000 rows, 30+ columns, split road segments, nulls).* | *Standardized operator checklist with verified `FROM`/`TO` limits and exact centreline/lane-km totals.* |
 
 ---
 
-## System Architecture
+## System Architecture (11-Tab Excel Pipeline)
 
-The workbook runs as a self-contained **11-tab ETL and QA engine** inside Excel with zero external software dependencies:
-
-```mermaid
-flowchart LR
-    A["Raw_GIS_Paste\n(Raw GIS Export\nup to 10,000 rows)"] --> B["_Normalized\n(Dynamic INDEX/MATCH\nHeader Mapping &\nLength/Lane Math)"]
-    B --> C["Checks\n(9-Header Schema &\nIntegrity Gate)"]
-    B --> D["_Route_Original\n(Node-Degree\nEndpoint Extraction)"]
-    D --> E["Review\n(Flags Streets Where\nEndpoint Count != 2)"]
-    D --> F["Endpoint_Combiner &\nCombination_Overide\n(Split-Street Merges +\nKM Reconciliation)"]
-    E --> G["Endpoint_Overrides\n(Verified Manual\nException Table)"]
-    F --> H["Route\n(Print-Ready Operator\nRoute Sheet PDF)"]
-    G --> H
-
-    style A fill:#f3f4f6,stroke:#6b7280,color:#111827
-    style B fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    style C fill:#dcfce7,stroke:#16a34a,color:#14532d
-    style E fill:#fef3c7,stroke:#d97706,color:#78350f
-    style H fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
-```
+| Stage | Workbook Tab(s) | Automated Function |
+| :---: | :--- | :--- |
+| **1. Ingest** | `Raw_GIS_Paste` | Accepts raw municipal GIS exports (up to 10,000 rows) with no column reordering required. |
+| **2. Normalize** | `_Normalized` | Header-driven `INDEX/MATCH` mapping, centreline/lane-km math, and variance checks against GIS `Lane KM`. |
+| **3. Schema Gate** | `Checks`, `Start_Here` | Verifies all 9 required GIS headers (`PASS`/`STOP`) and surfaces live segment, road, and warning counts. |
+| **4. Topology QA** | `_Route_Original`, `Review` | Evaluates node-degree endpoints per street and flags any road where `endpoint_count != 2` (`SEE REVIEW`). |
+| **5. Exceptions** | `Endpoint_Overrides`, `Combination_Overide`, `Endpoint_Combiner` | Applies verified overrides and merges split street names while reconciling `Original KM == Combined KM`. |
+| **6. Output** | `Route` | Generates a standardized, print-ready operator route sheet ready for PDF export. |
 
 ---
 
@@ -72,31 +60,26 @@ flowchart LR
 ### 1. Control Panel & Live Quality Gate (`Start_Here` & `Checks`)
 Typing a route name (e.g., `Red 7`) into `Start_Here!B5` dynamically extracts all matching GIS segments, verifies all 9 required GIS headers (`PASS`/`STOP`), and surfaces live counts for selected segments, unique roads, calculation warnings, and unresolved endpoint conflicts.
 
-![Dashboard and Checks](assets/02-dashboard-checks.png)
+
 
 ### 2. Node-Degree Endpoint Detection (`Review`, `Endpoint_Overrides`, `Combination_Overide`)
 Real-world municipal road networks contain topology anomalies—ramps, loops, branches, and split road names. The engine counts degree-1 endpoints per street and flags any road where `endpoint_count <> 2` (`SEE REVIEW`) on the `Review` tab. Operators resolve genuine exceptions via structured override tables backed by an automated mileage reconciliation check (`Original KM == Combined KM`).
 
-![Endpoint Review](assets/03-endpoint-review.png)
+
 
 ---
 
-<details>
-<summary><strong>Technical Deep-Dive (Formulas, VBA & Repository Structure)</strong></summary>
+## Technical Deep-Dive
 
-### Core Technical Mechanisms
 - **Schema-Resilient Ingestion (`_Normalized`):** Uses header-driven `INDEX/MATCH` lookups across `Raw_GIS_Paste!$A$1:$AZ$10000` so exports work even if GIS column order changes.
 - **Automated Mileage Verification:** Converts raw geometry length (`SHAPE.STLength() / 1000`) to centreline km, multiplies by `Number of Lanes` for calculated lane km, and cross-checks against GIS-reported `Lane KM`.
 - **Node-Degree Endpoint Logic:** Aggregates `Start Node` / `End Node` occurrences with `COUNTIFS` and array extraction to isolate true start/end intersections and flag non-linear topologies (`Endpoint count is not exactly 2`).
 - **Split-Road Merging & Guardrails:** `Combination_Overide` merges split street names (e.g., `Clarence St` + `Clarence St S`) while validating `ABS(Original_KM - Combined_KM) < 0.00001`.
 - **VBA / Macro Automation:** Standardizes formatting, filtering, and print-ready layout across 45+ routes.
 
-### Repository Contents
-- `workbook/winter-route-gis-validator.xlsx` — Complete 11-tab Excel GIS validation workbook.
-- `samples/sample-route-green-2.pdf` — Sample print-ready operator route sheet (`GREEN 2`).
-- `assets/` — Walkthrough video (`demo-walkthrough.mp4`) and annotated screenshots.
-
-</details>
+### Repository Downloads
+- [Download Excel Validation Workbook (workbook/winter-route-gis-validator.xlsx)](https://www.google.com/search?q=workbook%2Fwinter-route-gis-validator.xlsx)
+- [Download Sample Route Sheet PDF (samples/sample-route-green-2.pdf)](https://www.google.com/search?q=samples%2Fsample-route-green-2.pdf)
 
 ---
 
