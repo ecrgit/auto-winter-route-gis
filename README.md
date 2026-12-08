@@ -27,8 +27,8 @@
 
 ## 50-Second Walkthrough
 
-<!-- FOR INLINE PLAYBACK ON GITHUB: Open README.md in GitHub's web editor, drag and drop assets/demo-walkthrough.mp4 onto this line, and delete the link below. -->
-[Watch the 50-second end-to-end walkthrough (`assets/demo-walkthrough.mp4`)](assets/demo-walkthrough.mp4)
+
+https://github.com/user-attachments/assets/5bf34ae9-48f0-421b-abfb-411c23a1e83e
 
 > Raw GIS paste -> Dynamic header normalization -> Automated schema & node-degree endpoint validation -> Exception overrides -> Standardized print-ready operator route sheet.
 
