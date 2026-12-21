@@ -1,6 +1,6 @@
-# Winter Route GIS Validator & Sheet Generator
+# Semi-Automated Municipal Plow Route Engine
 
-A self-directed municipal operations project initiated to replace a slow manual workflow—an 11-tab Excel GIS ETL, schema gating, node-degree topology QA, and standardized route-sheet generator across **45+ municipal winter operations routes**.
+Self-directed project that streamlined a 50+ hour municipal operations workflow, via an 11-tab Excel GIS topology QA engine, transforming raw ArcGIS attribute exports into print-ready winter route sheets in under five minutes per route.
 
 **[View the Interactive Case Study →](https://ecrgit.github.io/auto-winter-route-gis/)**
 
@@ -20,7 +20,7 @@ A self-directed municipal operations project initiated to replace a slow manual 
 | **Data Hygiene & Versioning** | Hand-typed street typos, trailing spaces, static pasted km, and shared-drive version sprawl | Direct GIS attribute ingestion with recalculated lane-km from 1 blank, never-saved-over master file |
 | **Training & Handoff** | Relied on one staff member who knew the process to update all routes and retrain staff/students each season | Simple paste-and-export workflow with a 1-page SOP; senior review only needed when `Checks` or `Review` flags a new exception |
 
-*100% GIS Lane KM accuracy (0.00 km variance) across 853 Route + Street pairs (~91% auto-resolved, ~9% exception-controlled).*
+*100% GIS Lane KM accuracy (0.00 km variance) across 853 street pairs (~91% auto-resolved, ~9% exception-controlled).*
 
 ---
 
@@ -34,7 +34,7 @@ A self-directed municipal operations project initiated to replace a slow manual 
 | **02 Schema Gate** | `Checks`, `Start_Here` | Validates all 9 required GIS headers (`PASS`/`STOP`) and pulls matching route segments from `Start_Here!B5`. |
 | **03 Normalize** | `_Normalized` | Header-driven `INDEX/MATCH` mapping, `SHAPE.STLength() / 1000` centreline km, and `SUMIFS` lane-km cross-checks. |
 | **04 Topology QA** | `_Route_Original`, `Review` | Counts degree-1 `Start Node` / `End Node` endpoints via `COUNTIFS` + `AGGREGATE` and flags any street where `endpoint_count != 2` (`SEE REVIEW`). |
-| **05 Exceptions** | `Endpoint_Overrides`, `Combination_Overide`, `Endpoint_Combiner` | Applies audited overrides (~9% of pairs) and merges split road names (7 active rules) while asserting `ABS(Original_KM - Combined_KM) < 0.00001`. |
+| **05 Flags** | `Endpoint_Overrides`, `Combination_Overide`, `Endpoint_Combiner` | Applies audited overrides (~9% of pairs) and merges split road names (7 active rules) while asserting `ABS(Original_KM - Combined_KM) < 0.00001`. |
 | **06 Output** | `Route` | Builds a print-ready operator route sheet with sign-off header and reconciled totals for PDF export. |
 
 ---
@@ -51,15 +51,15 @@ Municipal winter route sheets were historically built by hand because real road 
 
 ---
 
-## Before & After
+## Before & After (Blue 1)
 
 **Before — Legacy Manual Route Sheet**
 
-<img src="assets/legacy-before-route-sheet.png" alt="Legacy manual winter route Excel sheet with outline subtotals, clipped Wingdings checkboxes, and repeated unmerged rows" width="480">
+<img src="assets/legacy-before-route-sheet.png" alt="Legacy manual winter route Excel sheet for Blue Route 1 with outline subtotals, clipped Wingdings checkboxes, and repeated unmerged rows" width="520">
 
-**After — Print-Ready Operator Route Sheet (`Route → PDF`)**
+**After — New Route Sheet (Blue 1)**
 
-<img src="assets/annotated-04-final-route-sheet.png" alt="Print-ready Red 7 operator route sheet with standardized FROM/TO limits and reconciled totals" width="100%">
+<img src="assets/blue_1_cleaned.png" alt="Standardized print-ready Blue 1 operator route sheet with 21 streets and reconciled centreline and lane-km totals" width="520">
 
 ---
 
