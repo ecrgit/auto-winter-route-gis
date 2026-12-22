@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Semi-Automated Municipal Plow Route Engine</title>
-  <meta name="description" content="Self-directed project that streamlined a 50+ hour municipal operations workflow, via an 11-tab Excel GIS topology QA engine, transforming raw ArcGIS attribute exports into print-ready winter route sheets in under five minutes per route.">
+  <meta name="description" content="Identified a bottleneck in a 50+ hour municipal operations workflow and independently developed an 11-tab Excel GIS topology QA engine, transforming raw ArcGIS attribute exports into print-ready winter route sheets in under five minutes per route.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -584,9 +584,7 @@
     }
 
     .qa-narrative {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: clamp(24px, 4vw, 48px);
+      display: block;
       margin-top: 28px;
       padding-top: 24px;
       border-top: 1px solid var(--hairline);
@@ -865,16 +863,16 @@
       <div class="container">
         <h1>Semi-Automated Municipal Plow Route Engine</h1>
         <p class="hero-lead">
-          Self-directed project that streamlined a 50+ hour municipal operations workflow, via an 11-tab Excel GIS topology QA engine, transforming raw ArcGIS attribute exports into print-ready winter route sheets in under five minutes per route.
+          Identified a bottleneck in a 50+ hour municipal operations workflow and independently developed an 11-tab Excel GIS topology QA engine, transforming raw ArcGIS attribute exports into print-ready winter route sheets in under five minutes per route.
         </p>
 
         <div class="metrics-strip" aria-label="Key impact metrics">
           <div class="metric-cell">
             <div class="metric-value tabular">100%</div>
-            <div class="metric-label">GIS Lane KM accuracy (0.00 km variance) across 853 street pairs</div>
+            <div class="metric-label">Distance Measurement Accuracy (0.00 km variance across 853 street pairs)</div>
           </div>
           <div class="metric-cell">
-            <div class="metric-value tabular">45+</div>
+            <div class="metric-value tabular">47</div>
             <div class="metric-label">Municipal winter operations routes standardized</div>
           </div>
           <div class="metric-cell">
@@ -883,7 +881,7 @@
           </div>
           <div class="metric-cell">
             <div class="metric-value tabular">~91%</div>
-            <div class="metric-label">Automatic endpoint resolution across 853 pairs</div>
+            <div class="metric-label">Streets identified, automatically matched and paired</div>
           </div>
         </div>
       </div>
@@ -924,7 +922,7 @@
             <h3 id="stage-heading">01 Ingest — Raw ArcGIS Export</h3>
             <div id="stage-sheets" class="pipeline-sheets">Raw_GIS_Paste</div>
             <p id="stage-desc" class="pipeline-desc">
-              Accepts up to 10,000 raw municipal GIS rows and 30+ columns starting at A1 with zero column reordering required.
+              Processes up to 10,000 raw GIS attribute rows and 30+ columns, no manual organization required.
             </p>
           </div>
           <div class="pipeline-meta">
@@ -980,7 +978,7 @@
         <div id="panel-ba-after" class="ba-panel" role="tabpanel" aria-labelledby="tab-ba-after" hidden>
           <figure class="figure-frame ba-frame">
             <button type="button" class="zoom-trigger" data-lightbox-index="8" aria-label="Zoom New Route Sheet screenshot for Blue 1">
-              <img class="ba-img" src="assets/blue_1_cleaned.png" alt="Standardized print-ready Blue 1 winter operations route sheet with 21 streets and reconciled centreline and lane-km totals" width="1200" height="1200">
+              <img class="ba-img" src="assets/blue_1_cleaned.png" alt="Standardized print-ready Blue 1 winter operations route sheet with 21 streets and reconciled centreline and lane-km totals" width="727" height="773">
             </button>
           </figure>
         </div>
@@ -997,22 +995,22 @@
             <tbody>
               <tr>
                 <td>Production Time</td>
-                <td>1–2 hours per route across 45+ separate workbooks</td>
+                <td>1–2 hours per route across 47 separate workbooks</td>
                 <td>Under 5 minutes per route from 1 reusable master workbook</td>
               </tr>
               <tr>
                 <td>Operational Scale</td>
                 <td>Ad-hoc manual formulas + formatting and repeated Excel outline subtotals per file</td>
-                <td>45+ winter routes standardized on one pipeline with automated formulas, attribution &amp; guardrails</td>
+                <td>47 winter routes standardized on one pipeline with automated formulas, attribution &amp; guardrails</td>
               </tr>
               <tr>
-                <td>Label &amp; Subtotal Integrity</td>
-                <td>Collapsed subtotals prone to street-label shifts and cross-wired ranges</td>
-                <td>Separated ingest, normalization, and output tabs (<code>INDEX/MATCH</code>) preventing row shifts</td>
+                <td>Data &amp; Calculation Accuracy</td>
+                <td>Street labels and subtotals were prone to misalignment, creating potential calculation errors.</td>
+                <td>Automated data matching ensures street labels, measurements, and subtotals remain correctly aligned.</td>
               </tr>
               <tr>
                 <td>Mileage Reconciliation</td>
-                <td>Manual summing and hardcoded patch rows causing double-counted totals (3 conflicting sums)</td>
+                <td>Manual summing and hardcoded patch rows causing double-counted totals</td>
                 <td>Automated centreline &amp; lane-km parity against GIS Lane KM (0.00 km variance)</td>
               </tr>
               <tr>
@@ -1023,7 +1021,7 @@
               <tr>
                 <td>Output Format</td>
                 <td>Inconsistent sheets with clipped Wingdings checkboxes and manual shading</td>
-                <td>Audited overrides (<code>Original KM == Combined KM</code>) feeding print-ready PDFs</td>
+                <td>Standardized formatting and shading automatically applied</td>
               </tr>
               <tr>
                 <td>Schema &amp; Network Resilience</td>
@@ -1100,24 +1098,13 @@
         </div>
 
         <div class="qa-narrative">
-          <div>
-            <h3>Why Exception-Based QA Works</h3>
-            <p class="tabular">
-              Municipal winter route sheets were historically built by hand because real road networks contain irregular geometries—ramps, loops, crescents, split street names—and occasional GIS attribute quirks. Across <strong>853 Route + Street pairs</strong>, roughly 9 out of 10 (~91%) resolve cleanly straight from the node data.
-            </p>
-            <p>
-              Rather than spending staff hours manually re-checking every street during annual updates, the workbook isolates only the ~9% that actually break and routes them through audited override tables. <strong>Once an edge case is identified and overridden the first time, it stays saved in the master workbook and resolves automatically in future seasons</strong>—so staff only review genuinely new exceptions.
-            </p>
-          </div>
-          <div class="qa-cases">
-            <h3>Real Network Guardrails</h3>
-            <p>
-              <strong>Topology flag:</strong> <span class="sheet">Blackburn Dr Ramp</span> triggers <code>Endpoint count is not exactly 2</code> on <span class="sheet">Review</span>, holding <code>SEE REVIEW</code> until confirmed in <span class="sheet">Endpoint_Overrides</span>.
-            </p>
-            <p>
-              <strong>Split-road merge (7 active rules):</strong> <span class="sheet">Combination_Overide</span> merges <code>Clarence St</code> + <code>Clarence St S</code> into <code>Clarence St</code> (<code>West St</code> to <code>Veterans Memorial Pky</code>) while enforcing <code>ABS(Original_KM - Combined_KM) &lt; 0.00001</code>.
-            </p>
-          </div>
+          <h3>Why Exception-Based QA Works</h3>
+          <p class="tabular">
+            The city’s plow route sheets were historically built and updated one by one. Updates, irregular geometries like ramps, loops, crescents, split street names, and GIS attribute quirks required this manual process to be redone manually.
+          </p>
+          <p>
+            Rather than spending staff hours manually re-checking every street during annual updates, the workbook isolates only the ~9% that actually break and routes them through audited override tables. <strong>Once an edge case is identified and overridden the first time, it stays saved in the master workbook and resolves automatically for next year</strong>, so staff only have to review genuinely new exceptions.
+          </p>
         </div>
       </div>
     </section>
@@ -1151,23 +1138,22 @@
           </li>
           <li>
             <h3>Workflow Automation Support</h3>
-            <p>Lightweight macro support streamlines repetitive print-layout and filtering steps across 45+ routes while keeping all validation, topology, and mileage math transparent in worksheet formulas.</p>
+            <p>Lightweight macro support streamlines repetitive print-layout and filtering steps across 47 routes while keeping all validation, topology, and mileage math transparent in worksheet formulas.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- Bottom Downloads (Both White Buttons) -->
+    <!-- Bottom Downloads -->
     <section id="downloads" class="downloads-section">
       <div class="container">
         <div class="downloads-bar">
           <div>
-            <h2>Downloads</h2>
-            <p>Inspect the 11-route sample Excel workbook or open the standardized PDF output.</p>
+            <h2>Download</h2>
+            <p>Blank, formulas-only Excel template (no municipal GIS data included) so you can inspect the 11-tab formula engine directly.</p>
           </div>
           <div class="downloads-actions">
-            <a class="btn" href="workbook/winter-route-gis-validator.xlsx" download>11-Route Sample Workbook (.xlsx)</a>
-            <a class="btn" href="samples/sample-route-green-2.pdf" target="_blank" rel="noopener noreferrer">Sample Route</a>
+            <a class="btn" href="workbook/plow-route-engine-sample.xlsx" download>Blank Workbook Template (.xlsx)</a>
           </div>
         </div>
       </div>
@@ -1209,7 +1195,7 @@
         {
           heading: '01 Ingest — Raw ArcGIS Export',
           sheets: 'Raw_GIS_Paste',
-          desc: 'Accepts up to 10,000 raw municipal GIS rows and 30+ columns starting at A1 with zero column reordering required.',
+          desc: 'Processes up to 10,000 raw GIS attribute rows and 30+ columns, no manual organization required.',
           formulas: 'Raw range ingestion ($A$1:$AZ$10000)',
           proof: '748 raw rows loaded from 11-route sample dataset',
           lightboxIndex: 2,
@@ -1227,9 +1213,9 @@
         {
           heading: '03 Normalize — Header-Driven ETL & Mileage Math',
           sheets: '_Normalized',
-          desc: 'Maps fields by header name so column shifts never break lookups, converts SHAPE.STLength() to centreline km, and cross-checks Lane KM.',
+          desc: 'Automatically organizes GIS fields by header name so column shifts never break lookups, converts SHAPE.STLength() to centreline km, and cross-checks Lane KM.',
           formulas: 'INDEX/MATCH header mapping, SHAPE.STLength()/1000, SUMIFS checks',
-          proof: '100% GIS Lane KM accuracy (0.00 km variance across 853 pairs)',
+          proof: '100% Distance Measurement Accuracy (0.00 km variance across 853 street pairs)',
           lightboxIndex: 9,
           screenshotLabel: 'View _Normalized screenshot →'
         },
@@ -1256,7 +1242,7 @@
           sheets: 'Route',
           desc: 'Assembles a print-ready operator checklist with sign-off header, standardized FROM/TO limits, and reconciled route totals ready for PDF export.',
           formulas: 'Dynamic street aggregation, reconciled GRAND totals, print layout',
-          proof: '45+ municipal winter routes standardized (<5 min per route)',
+          proof: '47 municipal winter routes standardized (<5 min per route)',
           lightboxIndex: 5,
           screenshotLabel: 'View final Route sheet screenshot →'
         }
